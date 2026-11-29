@@ -8,7 +8,7 @@ Solución de aseguramiento de calidad que reúne en un solo repositorio:
 - Pruebas de API y de rendimiento sobre [Restful Booker](https://restful-booker.herokuapp.com).
 - Ejecución automática en un pipeline CI/CD.
 
-> **Estado:** en construcción. El proyecto está inicializado; las pruebas de la solución todavía no están implementadas.
+> **Estado:** en construcción. El proyecto está inicializado y la [estrategia de pruebas](documentation/estrategia.md) está definida; las pruebas de la solución todavía no están implementadas.
 
 ## Herramientas utilizadas
 
@@ -35,7 +35,10 @@ npx playwright install
 
 ## Configuración
 
-La configuración de Playwright está en `playwright.config.ts`.
+La configuración de Playwright está en `playwright.config.ts`:
+
+- Navegador: Chromium. Firefox y WebKit están comentados en el bloque `projects`.
+- Reintentos: 1 en CI y 0 en local.
 
 ## Ejecución
 
@@ -57,7 +60,7 @@ Pendiente.
 
 ### Pipeline
 
-El workflow `.github/workflows/playwright.yml` se activa con `push` y `pull_request` sobre `main` o `master`. Todavía no se ha ejecutado en GitHub.
+El workflow `.github/workflows/playwright.yml` se activa con `push` y `pull_request` sobre `main` o `master`. Por ahora ejecuta solo la prueba de ejemplo.
 
 ## Generación de reportes
 
@@ -80,3 +83,5 @@ Pendiente.
 | Node 24 en local y en el pipeline | Usar la misma versión mayor evita diferencias de comportamiento entre entornos |
 | `@types/node` en la versión 24 | El editor solo sugiere funciones que existen en la versión de Node utilizada |
 | `main` como rama principal | Es la convención habitual en GitHub |
+| Ejecución solo en Chromium | Resultados rápidos; la compatibilidad entre navegadores no es un objetivo de esta prueba |
+| 1 reintento en CI | Distingue fallos intermitentes (quedan marcados como flaky) sin ocultarlos con varios intentos |
