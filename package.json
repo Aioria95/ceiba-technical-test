@@ -10,6 +10,7 @@
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.65.1",
-    "@types/node": "^24.19.4"
+    "@types/node": "^24.19.4",
+    "zod": "^4.6.7"
   }
 }

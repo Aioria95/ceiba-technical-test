@@ -24,6 +24,15 @@ export default defineConfig({
 
   projects: [
     {
+      name: 'api',
+      testDir: './api/tests',
+      use: {
+        baseURL: 'https://restful-booker.herokuapp.com',
+        // Pide las respuestas en formato JSON
+        extraHTTPHeaders: { Accept: 'application/json' },
+      },
+    },
+    {
       name: 'ui-chromium',
       testDir: './ui/tests',
       use: { ...devices['Desktop Chrome'], baseURL: 'https://www.saucedemo.com' },

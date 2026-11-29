@@ -8,7 +8,7 @@ Solución de aseguramiento de calidad que reúne en un solo repositorio:
 - Pruebas de API y de rendimiento sobre [Restful Booker](https://restful-booker.herokuapp.com).
 - Ejecución automática en un pipeline CI/CD.
 
-> **Estado:** en construcción. El proyecto está inicializado y están definidos la [estrategia](documentation/estrategia.md) y los [casos de prueba](documentation/casos-de-prueba.md); los dos flujos de UI están implementados; faltan API y rendimiento.
+> **Estado:** en construcción. El proyecto está inicializado y están definidos la [estrategia](documentation/estrategia.md) y los [casos de prueba](documentation/casos-de-prueba.md); los flujos de UI y las pruebas de API están implementados; falta rendimiento.
 
 ## Herramientas utilizadas
 
@@ -39,6 +39,8 @@ La configuración de Playwright está en `playwright.config.ts`:
 
 - Project `ui-chromium`: pruebas de `ui/tests` sobre `https://www.saucedemo.com`. Firefox y WebKit están comentados en el bloque `projects`.
 - Locators: `getByTestId` busca el atributo `data-test`.
+- Project `api`: pruebas de `api/tests` sobre `https://restful-booker.herokuapp.com`.
+- Tiempo máximo por respuesta de API: 3 segundos (`api/data/limits.ts`).
 - Reintentos: 1 en CI y 0 en local.
 
 ## Ejecución
@@ -58,7 +60,16 @@ npx playwright test --headed              # mostrando el navegador
 
 ### API
 
-Pendiente.
+```bash
+npx playwright test --project=api
+```
+
+| Archivo | Contenido |
+|---|---|
+| `api/tests/booking-lifecycle.spec.ts` | Crear, consultar, actualizar y eliminar una reserva |
+| `api/tests/booking-errors.spec.ts` | Reserva inexistente, actualizar y eliminar sin token |
+
+Cada prueba crea sus datos y una fixture los elimina al terminar, aunque la prueba falle.
 
 ### Performance
 
@@ -95,4 +106,7 @@ Pendiente.
 | Page Object Model en UI | Concentra los locators de cada pantalla en un solo lugar; es suficiente para el tamaño de la solución |
 | Locators por `data-test` | Son atributos pensados para pruebas: no cambian con el diseño ni con los textos |
 | Dinero en centavos (enteros) | Evita errores de redondeo con decimales al sumar |
+| Zod para validar esquemas | El esquema se escribe en el mismo lenguaje que las pruebas, es corto y legible; se comparó con Ajv |
+| Limpieza en una fixture | Se ejecuta aunque la prueba falle y no deja datos en el servicio compartido |
+| Límite de 3 s por respuesta de API | El enunciado no fija uno; es amplio por ser un servicio público y el rendimiento se mide con k6 |
 | Reportes en `reports/` | Un solo lugar para los resultados generados, fuera de Git |
