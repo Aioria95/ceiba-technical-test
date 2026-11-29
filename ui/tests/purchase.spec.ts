@@ -1,7 +1,7 @@
 import { standardUser } from '../data/users';
 import { expect, test } from '../fixtures/pages.fixture';
 
-test('ordena el catálogo por precio de menor a mayor', async ({ page, loginPage, inventoryPage }) => {
+test('agrega al carrito el producto más barato y el más caro', async ({ page, loginPage, inventoryPage }) => {
   await loginPage.open();
   await loginPage.login(standardUser.username, standardUser.password);
 
@@ -14,4 +14,10 @@ test('ordena el catálogo por precio de menor a mayor', async ({ page, loginPage
   // Una lista vacía "está ordenada": primero se comprueba que hay productos
   expect(prices.length).toBeGreaterThan(0);
   expect(prices).toEqual([...prices].sort((a, b) => a - b));
+
+  // El precio se calcula en cada ejecución: no se usan nombres ni posiciones fijas
+  await inventoryPage.addProductByPrice(Math.min(...prices));
+  await inventoryPage.addProductByPrice(Math.max(...prices));
+
+  await expect(inventoryPage.cartBadge).toHaveText('2');
 });
