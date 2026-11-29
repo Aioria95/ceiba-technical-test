@@ -38,7 +38,7 @@ Verificar que los flujos de compra y carrito de SauceDemo y el ciclo de vida de 
 | R-07 | Producto | El checkout acepta datos obligatorios vacíos | Media | Medio | Medio | Continuar sin datos y validar el mensaje de error y que no se avance |
 | R-08 | Producto | Una reserva eliminada sigue disponible o la API maneja mal los errores | Media | Medio | Medio | GET posterior al DELETE devuelve 404; casos negativos sin token y con ID inexistente |
 | R-09 | Proyecto | Pruebas flaky (a veces pasan y a veces fallan) en el pipeline | Media | Medio | Medio | Auto-waiting sin sleeps, pruebas independientes y trazas para analizar cada fallo |
-| R-10 | Producto | `GET /booking` no soporta la carga definida | Media | Medio | Medio | k6 con 10 usuarios virtuales y umbrales de P95 y % de errores (por definir) |
+| R-10 | Producto | `GET /booking` no soporta la carga definida | Media | Medio | Medio | k6 con 10 usuarios virtuales y umbrales de P95 < 2 s y errores < 1 % |
 
 **Nivel:** Probabilidad × Impacto (Baja/Bajo=1, Media/Medio=2, Alta/Alto=3): 1–2 Bajo, 3–4 Medio, 6–9 Alto.
 **Limitación:** pruebas de caja negra sobre servicios públicos compartidos, sin acceso a código, logs ni control de datos.

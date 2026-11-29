@@ -34,7 +34,7 @@ Los riesgos (R-xx) y la regla de priorización están en [estrategia.md](estrate
 
 | ID | Caso | Tipo | Resultado esperado | Riesgo | Prioridad | ¿Automatizar? |
 |---|---|---|---|---|---|---|
-| CP-13 | `GET /booking` con 10 usuarios virtuales, 30 s de ramp-up y 2 min | Rendimiento | Cumple los umbrales de P95 y errores (por definir) | R-10 | P2 | Sí, con k6 |
+| CP-13 | `GET /booking` con 10 usuarios virtuales, 30 s de ramp-up y 2 min | Rendimiento | P95 < 2 s y errores < 1 % | R-10 | P2 | Sí, con k6 |
 
 ## 2. Datos de prueba
 

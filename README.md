@@ -8,7 +8,7 @@ Solución de aseguramiento de calidad que reúne en un solo repositorio:
 - Pruebas de API y de rendimiento sobre [Restful Booker](https://restful-booker.herokuapp.com).
 - Ejecución automática en un pipeline CI/CD.
 
-> **Estado:** en construcción. El proyecto está inicializado y están definidos la [estrategia](documentation/estrategia.md) y los [casos de prueba](documentation/casos-de-prueba.md); los flujos de UI y las pruebas de API están implementados; falta rendimiento.
+> **Estado:** en construcción. El proyecto está inicializado y están definidos la [estrategia](documentation/estrategia.md) y los [casos de prueba](documentation/casos-de-prueba.md); están implementadas las pruebas de UI, API y rendimiento; faltan las evidencias del pipeline y el reporte de hallazgos.
 
 ## Herramientas utilizadas
 
@@ -73,7 +73,11 @@ Cada prueba crea sus datos y una fixture los elimina al terminar, aunque la prue
 
 ### Performance
 
-Pendiente.
+```bash
+k6 run performance/booking-list.js
+```
+
+Carga: warm-up, ramp-up de 30 s hasta 10 usuarios virtuales y 2 minutos sostenidos. Umbrales: P95 < 2 s, errores < 1 % y verificaciones > 99 %. Análisis en [documentation/rendimiento.md](documentation/rendimiento.md). Se ejecuta de forma local, no en el pipeline.
 
 ### Pipeline
 
@@ -89,7 +93,11 @@ npx playwright show-report reports/html
 
 ## Resultados
 
-Pendiente.
+| Suite | Resultado |
+|---|---|
+| UI | 2 de 2 pruebas correctas |
+| API | 4 de 4 pruebas correctas |
+| Rendimiento | P95 de 218 ms, 0 % de errores, 7,34 peticiones/s: soporta la carga definida ([detalle](documentation/rendimiento.md)) |
 
 ## Decisiones técnicas relevantes
 
@@ -109,4 +117,6 @@ Pendiente.
 | Zod para validar esquemas | El esquema se escribe en el mismo lenguaje que las pruebas, es corto y legible; se comparó con Ajv |
 | Limpieza en una fixture | Se ejecuta aunque la prueba falle y no deja datos en el servicio compartido |
 | Límite de 3 s por respuesta de API | El enunciado no fija uno; es amplio por ser un servicio público y el rendimiento se mide con k6 |
+| 2 minutos de carga además del ramp-up | El enunciado no lo aclara; así se miden 2 minutos completos con los 10 usuarios |
+| `sleep(1)` solo en k6 | Simula la pausa del usuario; no se usa para esperar elementos |
 | Reportes en `reports/` | Un solo lugar para los resultados generados, fuera de Git |
