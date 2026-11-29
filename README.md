@@ -64,7 +64,7 @@ El workflow `.github/workflows/playwright.yml` se activa con `push` y `pull_requ
 
 ## Generación de reportes
 
-Playwright genera un reporte HTML en `playwright-report/`:
+Cada prueba se muestra en la consola con su navegador y resultado. Además, Playwright genera un reporte HTML en `playwright-report/`:
 
 ```bash
 npx playwright show-report
