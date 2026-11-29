@@ -8,7 +8,7 @@ Solución de aseguramiento de calidad que reúne en un solo repositorio:
 - Pruebas de API y de rendimiento sobre [Restful Booker](https://restful-booker.herokuapp.com).
 - Ejecución automática en un pipeline CI/CD.
 
-> **Estado:** en construcción. El proyecto está inicializado y están definidos la [estrategia](documentation/estrategia.md) y los [casos de prueba](documentation/casos-de-prueba.md); el flujo de compra en UI está implementado; faltan el flujo de carrito, API y rendimiento.
+> **Estado:** en construcción. El proyecto está inicializado y están definidos la [estrategia](documentation/estrategia.md) y los [casos de prueba](documentation/casos-de-prueba.md); los dos flujos de UI están implementados; faltan API y rendimiento.
 
 ## Herramientas utilizadas
 
@@ -45,7 +45,10 @@ La configuración de Playwright está en `playwright.config.ts`:
 
 ### UI
 
-Está implementado el flujo de compra (`ui/tests/purchase.spec.ts`): ordena por precio, compra el producto más barato y el más caro, valida Subtotal + Impuesto = Total y la confirmación.
+| Archivo | Flujo |
+|---|---|
+| `ui/tests/purchase.spec.ts` | Ordena por precio, compra el producto más barato y el más caro, valida Subtotal + Impuesto = Total y la confirmación |
+| `ui/tests/cart.spec.ts` | Agrega 3 productos, elimina el más caro, valida el contador y el error al continuar sin datos |
 
 ```bash
 npx playwright test                       # todas las pruebas

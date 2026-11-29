@@ -5,6 +5,7 @@ import { toCents } from '../utils/money';
 export class CheckoutPage {
   readonly title: Locator;
   readonly confirmationMessage: Locator;
+  readonly errorMessage: Locator;
   private readonly firstNameInput: Locator;
   private readonly lastNameInput: Locator;
   private readonly postalCodeInput: Locator;
@@ -17,6 +18,7 @@ export class CheckoutPage {
   constructor(page: Page) {
     this.title = page.getByTestId('title');
     this.confirmationMessage = page.getByTestId('complete-header');
+    this.errorMessage = page.getByTestId('error');
     this.firstNameInput = page.getByTestId('firstName');
     this.lastNameInput = page.getByTestId('lastName');
     this.postalCodeInput = page.getByTestId('postalCode');
