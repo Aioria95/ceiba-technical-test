@@ -8,7 +8,7 @@ Solución de aseguramiento de calidad que reúne en un solo repositorio:
 - Pruebas de API y de rendimiento sobre [Restful Booker](https://restful-booker.herokuapp.com).
 - Ejecución automática en un pipeline CI/CD.
 
-> **Estado:** en construcción. El proyecto está inicializado y están definidos la [estrategia](documentation/estrategia.md) y los [casos de prueba](documentation/casos-de-prueba.md); la base de UI está montada y la primera prueba ordena el catálogo y agrega el producto más barato y el más caro; faltan los flujos completos, API y rendimiento.
+> **Estado:** en construcción. El proyecto está inicializado y están definidos la [estrategia](documentation/estrategia.md) y los [casos de prueba](documentation/casos-de-prueba.md); el flujo de compra en UI está implementado; faltan el flujo de carrito, API y rendimiento.
 
 ## Herramientas utilizadas
 
@@ -45,7 +45,7 @@ La configuración de Playwright está en `playwright.config.ts`:
 
 ### UI
 
-Por ahora hay una prueba que inicia sesión y comprueba el orden y agrega los productos de menor y mayor precio, base del flujo de compra:
+Está implementado el flujo de compra (`ui/tests/purchase.spec.ts`): ordena por precio, compra el producto más barato y el más caro, valida Subtotal + Impuesto = Total y la confirmación.
 
 ```bash
 npx playwright test                       # todas las pruebas
@@ -91,4 +91,5 @@ Pendiente.
 | Una carpeta por suite (`ui/`, `api/`, `performance/`), sin `pipeline/` | Cada suite se mantiene y ejecuta por separado; GitHub exige el workflow en `.github/workflows/` |
 | Page Object Model en UI | Concentra los locators de cada pantalla en un solo lugar; es suficiente para el tamaño de la solución |
 | Locators por `data-test` | Son atributos pensados para pruebas: no cambian con el diseño ni con los textos |
+| Dinero en centavos (enteros) | Evita errores de redondeo con decimales al sumar |
 | Reportes en `reports/` | Un solo lugar para los resultados generados, fuera de Git |

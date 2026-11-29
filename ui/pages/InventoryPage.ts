@@ -8,6 +8,7 @@ export class InventoryPage {
   private readonly productCards: Locator;
   private readonly sortSelect: Locator;
   private readonly itemPrices: Locator;
+  private readonly cartLink: Locator;
 
   constructor(page: Page) {
     this.title = page.getByTestId('title');
@@ -18,6 +19,7 @@ export class InventoryPage {
     this.sortSelect = page.getByTestId('product-sort-container');
     // Un locator que coincide con varios elementos: un precio por producto
     this.itemPrices = page.getByTestId('inventory-item-price');
+    this.cartLink = page.getByTestId('shopping-cart-link');
   }
 
   async sortByPriceLowToHigh() {
@@ -45,5 +47,9 @@ export class InventoryPage {
     // El data-test del botón incluye el nombre del producto: se busca por rol dentro de la tarjeta
     await card.getByRole('button', { name: 'Add to cart' }).click();
     return name;
+  }
+
+  async openCart() {
+    await this.cartLink.click();
   }
 }
