@@ -41,6 +41,7 @@ Verificar que los flujos de compra y carrito de SauceDemo y el ciclo de vida de 
 | R-10 | Producto | Los usuarios esperan demasiado o reciben errores al consultar reservas porque `GET /booking` no soporta la carga definida de 10 usuarios | Media | Medio | Medio | k6 con 10 usuarios virtuales y thresholds: `p(95)<2000` ms y `http_req_failed rate<0.01` (errores < 1 %) |
 
 **Nivel:** Probabilidad × Impacto (Baja/Bajo=1, Media/Medio=2, Alta/Alto=3): 1–2 Bajo, 3–4 Medio, 6–9 Alto.
+
 **Limitaciones:** probamos como caja negra, sin acceso al código, la base de datos, las migraciones ni los logs del servidor, por lo que los riesgos internos del ambiente no aplican a esta matriz. Restful Booker es un servicio público compartido: no controlamos sus datos ni su disponibilidad.
 
 ## 5. Priorización
