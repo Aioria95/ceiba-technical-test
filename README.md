@@ -8,7 +8,16 @@ Solución de aseguramiento de calidad que reúne en un solo repositorio:
 - Pruebas de API y de rendimiento sobre [Restful Booker](https://restful-booker.herokuapp.com).
 - Ejecución automática en un pipeline CI/CD.
 
-> **Estado:** en construcción. El proyecto está inicializado y están definidos la [estrategia](documentation/estrategia.md) y los [casos de prueba](documentation/casos-de-prueba.md); están implementadas las pruebas de UI, API y rendimiento, con [evidencias del pipeline](documentation/evidencias/pipeline/) y [reporte de hallazgos](documentation/hallazgos.md); faltan las conclusiones.
+## Documentación
+
+| Documento | Contenido |
+|---|---|
+| [Estrategia de pruebas](documentation/estrategia.md) | Alcance, riesgos, priorización y criterios |
+| [Casos de prueba](documentation/casos-de-prueba.md) | Casos, datos y resultados manuales |
+| [Rendimiento](documentation/rendimiento.md) | Configuración, métricas y análisis de k6 |
+| [Hallazgos](documentation/hallazgos.md) | Defectos con severidad y evidencia |
+| [Conclusiones](documentation/conclusiones.md) | Riesgo principal, regresión y mejoras |
+| [Evidencias del pipeline](documentation/evidencias/pipeline/) | Ejecución exitosa y fallida |
 
 ## Herramientas utilizadas
 
