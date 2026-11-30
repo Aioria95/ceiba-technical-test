@@ -29,19 +29,19 @@ Verificar que los flujos de compra y carrito de SauceDemo y el ciclo de vida de 
 
 | ID | Tipo | Riesgo | Prob. | Impacto | Nivel | Mitigación |
 |---|---|---|---|---|---|---|
-| R-01 | Producto | El orden o los precios fallan y se selecciona un producto equivocado | Media | Alto | **Alto** | Leer todos los precios, comprobar el orden ascendente, calcular mínimo y máximo y validar nombre y precio en el carrito |
-| R-02 | Producto | El carrito o su contador no reflejan lo agregado o eliminado | Media | Alto | **Alto** | Assertions de contador (3 y luego 2) y de que el producto eliminado ya no aparece |
-| R-03 | Producto | Una reserva no se crea o actualiza correctamente | Media | Alto | **Alto** | Tras POST y PUT, consultar con GET y comparar enviado con recibido; validar status y esquema |
-| R-04 | Proyecto | El servicio público falla, va lento o sus datos cambian por terceros | Alta | Medio | **Alto** | Warm-up, timeouts adecuados y análisis antes de reportar; cada prueba crea y borra su reserva |
-| R-05 | Producto | El total de la compra se calcula mal | Baja | Alto | Medio | Assertion en centavos: Subtotal + Impuesto = Total |
-| R-06 | Producto | No se puede iniciar sesión o finalizar la compra | Baja | Alto | Medio | Assertions de llegada al catálogo y del mensaje de confirmación |
-| R-07 | Producto | El checkout acepta datos obligatorios vacíos | Media | Medio | Medio | Continuar sin datos y validar el mensaje de error y que no se avance |
-| R-08 | Producto | Una reserva eliminada sigue disponible o la API maneja mal los errores | Media | Medio | Medio | GET posterior al DELETE devuelve 404; casos negativos sin token y con ID inexistente |
-| R-09 | Proyecto | Pruebas flaky (a veces pasan y a veces fallan) en el pipeline | Media | Medio | Medio | Auto-waiting sin sleeps, pruebas independientes y trazas para analizar cada fallo |
-| R-10 | Producto | `GET /booking` no soporta la carga definida | Media | Medio | Medio | k6 con 10 usuarios virtuales y umbrales de P95 < 2 s y errores < 1 % |
+| R-01 | Producto | El cliente termina comprando un producto distinto al que eligió por precio, porque el orden o los precios son incorrectos | Media | Alto | **Alto** | Leer todos los precios, comprobar el orden ascendente, calcular mínimo y máximo y validar nombre y precio en el carrito |
+| R-02 | Producto | El cliente compra de más o de menos porque el carrito o su contador no reflejan lo que agregó o eliminó | Media | Alto | **Alto** | Assertions de contador (3 y luego 2) y de que el producto eliminado ya no aparece |
+| R-03 | Producto | El huésped queda sin reserva, o con fechas, precio o depósito distintos a los que envió | Media | Alto | **Alto** | Tras POST y PUT, consultar con GET y comparar enviado con recibido; validar status y esquema |
+| R-04 | Proyecto | La entrega se retrasa o se reportan defectos falsos porque el servicio público falla, va lento o terceros cambian sus datos | Alta | Medio | **Alto** | Warm-up, límite de tiempo por respuesta, análisis antes de reportar; cada prueba crea y borra su reserva |
+| R-05 | Producto | El cliente paga un monto distinto al correcto (Subtotal + Impuesto ≠ Total) | Baja | Alto | Medio | Assertion en centavos: Subtotal + Impuesto = Total |
+| R-06 | Producto | El cliente no puede ingresar o terminar su compra y se pierde la venta | Baja | Alto | Medio | Assertions de llegada al catálogo y del mensaje de confirmación |
+| R-07 | Producto | El negocio recibe pedidos sin los datos del comprador y no puede entregarlos | Media | Medio | Medio | Continuar sin datos y validar el mensaje de error y que no se avance |
+| R-08 | Producto | Una reserva cancelada sigue vigente, o quien usa la API no puede saber que su operación fue rechazada | Media | Medio | Medio | GET posterior al DELETE devuelve 404; casos negativos sin token y con ID inexistente |
+| R-09 | Proyecto | El equipo deja de confiar en el pipeline: ignora fallos reales o frena entregas por falsas alarmas | Media | Medio | Medio | Auto-waiting sin sleeps, pruebas independientes, 1 reintento en CI y trazas para analizar cada fallo |
+| R-10 | Producto | Los usuarios esperan demasiado o reciben errores al consultar reservas porque `GET /booking` no soporta la carga definida de 10 usuarios | Media | Medio | Medio | k6 con 10 usuarios virtuales y thresholds: `p(95)<2000` ms y `http_req_failed rate<0.01` (errores < 1 %) |
 
 **Nivel:** Probabilidad × Impacto (Baja/Bajo=1, Media/Medio=2, Alta/Alto=3): 1–2 Bajo, 3–4 Medio, 6–9 Alto.
-**Limitación:** pruebas de caja negra sobre servicios públicos compartidos, sin acceso a código, logs ni control de datos.
+**Limitaciones:** probamos como caja negra, sin acceso al código, la base de datos, las migraciones ni los logs del servidor, por lo que los riesgos internos del ambiente no aplican a esta matriz. Restful Booker es un servicio público compartido: no controlamos sus datos ni su disponibilidad.
 
 ## 5. Priorización
 
