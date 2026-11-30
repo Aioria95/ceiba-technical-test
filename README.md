@@ -8,7 +8,7 @@ Solución de aseguramiento de calidad que reúne en un solo repositorio:
 - Pruebas de API y de rendimiento sobre [Restful Booker](https://restful-booker.herokuapp.com).
 - Ejecución automática en un pipeline CI/CD.
 
-> **Estado:** en construcción. El proyecto está inicializado y están definidos la [estrategia](documentation/estrategia.md) y los [casos de prueba](documentation/casos-de-prueba.md); están implementadas las pruebas de UI, API y rendimiento; faltan las evidencias del pipeline y el reporte de hallazgos.
+> **Estado:** en construcción. El proyecto está inicializado y están definidos la [estrategia](documentation/estrategia.md) y los [casos de prueba](documentation/casos-de-prueba.md); están implementadas las pruebas de UI, API y rendimiento, con [evidencias del pipeline](documentation/evidencias/pipeline/) y [reporte de hallazgos](documentation/hallazgos.md); faltan las conclusiones.
 
 ## Herramientas utilizadas
 
@@ -98,6 +98,7 @@ npx playwright show-report reports/html
 | UI | 2 de 2 pruebas correctas |
 | API | 4 de 4 pruebas correctas |
 | Rendimiento | P95 de 218 ms, 0 % de errores, 7,34 peticiones/s: soporta la carga definida ([detalle](documentation/rendimiento.md)) |
+| Hallazgos | 8 defectos: 3 de severidad alta, 4 media y 1 baja ([reporte](documentation/hallazgos.md)) |
 
 ## Decisiones técnicas relevantes
 

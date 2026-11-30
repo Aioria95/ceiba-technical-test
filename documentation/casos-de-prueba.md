@@ -65,3 +65,18 @@ CP-01 y CP-02 se automatizan en una sola prueba (Flujo 1).
 | CP-06 | No automatizar y dejar en P2, aunque R-06 tiene impacto Alto | R-06 ya se cubre con CP-01; el login fallido no es parte de los flujos pedidos | Si el login fuera propio del equipo o cambiara con frecuencia |
 | CP-11, CP-12, CP-16, CP-17 | Probar manualmente | No está confirmado cómo responde la API; primero se exploran y, si hay defectos, se reportan como hallazgos | Cuando exista un contrato claro o se corrijan los defectos |
 | CP-14, CP-15 | Probar manualmente | Son exploratorios y no hay reglas de negocio documentadas para los campos | Si se definen reglas de formato y longitud |
+
+## 4. Resultados de las pruebas manuales
+
+Ejecutadas el 2026-11-30 con scripts exploratorios que no forman parte de la suite. Los defectos están en [hallazgos.md](hallazgos.md).
+
+| Caso | Resultado | Obtenido | Hallazgo |
+|---|---|---|---|
+| CP-05 | Pasa | Cada campo omitido muestra su error y no avanza | — |
+| CP-06 | Pasa | Muestra error y no ingresa | — |
+| CP-11 | Falla | Sin un campo obligatorio responde `500`; sin `additionalneeds` responde `200` | H-04 |
+| CP-12 | Falla | Acepta la salida anterior a la entrada | H-02 |
+| CP-14 | Pasa | Acepta tildes, ñ, apóstrofo y 3000 caracteres | — |
+| CP-15 | Falla | Avanza con campos que solo tienen espacios | H-06 |
+| CP-16 | Falla | Acepta precio negativo | H-02 |
+| CP-17 | Falla | Acepta tipos incorrectos y altera lo guardado | H-02 |
