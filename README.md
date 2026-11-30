@@ -33,7 +33,7 @@ Solución de aseguramiento de calidad que reúne en un solo repositorio:
 - Node.js 24
 - npm
 - Git
-- k6 (para las pruebas de rendimiento; versión usada en local: 2.4.0)
+- k6 (para las pruebas de rendimiento; versión usada en local: 2.4.0). Es un programa independiente: no se instala con `npm ci`. En Windows: `winget install k6 --source winget` ([otras formas de instalación](https://grafana.com/docs/k6/latest/set-up/install-k6/))
 
 ## Instalación
 
