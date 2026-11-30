@@ -63,7 +63,13 @@ En las peticiones a la API se usan las cabeceras `Content-Type: application/json
 
 **Evidencia:**
 
-![Confirmación de compra sin productos](evidencias/hallazgos/H-01-compra-con-carrito-vacio.png)
+1. Resumen del checkout sin productos y con valores en cero:
+
+![Resumen del checkout con total en cero](evidencias/hallazgos/H-01-1-resumen-en-cero.png)
+
+2. Confirmación de la compra:
+
+![Confirmación de compra sin productos](evidencias/hallazgos/H-01-2-compra-con-carrito-vacio.png)
 
 **Ambiente:** UI, según la tabla de ambiente.
 
@@ -75,7 +81,7 @@ En las peticiones a la API se usan las cabeceras `Content-Type: application/json
 
 **Severidad:** Alta. Quedan reservas con datos falsos o perdidos y el cliente recibe `200`, como si todo estuviera bien.
 
-**Descripción:** `POST /booking` no valida tipos ni reglas de las fechas y el precio, aunque la documentación (`/apidoc`) define `totalprice` como número, `depositpaid` como booleano y las fechas como fecha. `PUT` y `PATCH` presentan el mismo problema en parte: `PUT` acepta un precio negativo y `PATCH` permite guardar un número como `firstname`.
+**Descripción:** `POST /booking` no valida los tipos de dato, el precio ni las fechas, aunque la documentación (`/apidoc`) define su formato.
 
 **Pasos para reproducir:**
 1. Enviar `POST /booking` con una reserva válida, cambiando un solo dato según la tabla.
@@ -275,13 +281,6 @@ No contradicen un requisito ni la documentación, pero conviene revisarlas.
 ## Rendimiento
 
 No se encontraron defectos con la carga definida: los umbrales se cumplieron ([análisis](rendimiento.md)).
-
-## Comportamientos correctos verificados
-
-- Las páginas internas no se abren sin sesión, tampoco con el botón "atrás" después de cerrar sesión.
-- Actualizar o eliminar sin token responde `403`.
-- Un JSON mal formado responde `400` y una reserva inexistente `404`.
-- El catálogo no tiene desborde horizontal en un ancho de 360 px.
 
 ## Fuera del alcance
 

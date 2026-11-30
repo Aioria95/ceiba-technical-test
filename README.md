@@ -134,21 +134,12 @@ Evidencia de una ejecución local de UI y API (la del pipeline está en [evidenc
 | Decisión | Motivo |
 |---|---|
 | UI y API en el mismo proyecto de Playwright | El enunciado pide un único repositorio; así se comparten configuración, lenguaje y reporte |
-| k6 para rendimiento | Playwright está orientado a pruebas funcionales, no a generar carga |
-| Node 24 en local y en el pipeline | Usar la misma versión mayor evita diferencias de comportamiento entre entornos |
-| `@types/node` en la versión 24 | El editor solo sugiere funciones que existen en la versión de Node utilizada |
-| `main` como rama principal | Es la convención habitual en GitHub |
-| Ejecución solo en Chromium | Resultados rápidos; la compatibilidad entre navegadores no es un objetivo de esta prueba |
-| 1 reintento en CI | Distingue fallos intermitentes (quedan marcados como flaky) sin ocultarlos con varios intentos |
-| Una carpeta por suite (`ui/`, `api/`, `performance/`), sin `pipeline/` | Cada suite se mantiene y ejecuta por separado; GitHub exige el workflow en `.github/workflows/` |
 | Page Object Model en UI | Concentra los locators de cada pantalla en un solo lugar; es suficiente para el tamaño de la solución |
 | Locators por `data-test` | Son atributos pensados para pruebas: no cambian con el diseño ni con los textos |
 | Dinero en centavos (enteros) | Evita errores de redondeo con decimales al sumar |
 | Zod para validar esquemas | El esquema se escribe en el mismo lenguaje que las pruebas, es corto y legible; se comparó con Ajv |
 | Nombres de reserva con Faker y prefijo `cei-` | Datos legibles en las evidencias y fáciles de reconocer en un servicio compartido; las pruebas identifican cada reserva por su `bookingid` |
 | Limpieza en una fixture | Se ejecuta aunque la prueba falle y no deja datos en el servicio compartido |
-| Límite de 3 s por respuesta de API | El enunciado no fija uno; es amplio por ser un servicio público y el rendimiento se mide con k6 |
 | 2 minutos de carga además del ramp-up | El enunciado no lo aclara; así se miden 2 minutos completos con los 10 usuarios |
 | `sleep(1)` solo en k6 | Simula la pausa del usuario; no se usa para esperar elementos |
-| Reportes en `reports/` | Un solo lugar para los resultados generados, fuera de Git |
 | Reporte de Playwright como artefacto (30 días), no en el repositorio | Mantiene limpio el repositorio; el reporte se consulta poco después de cada ejecución y queda una captura como evidencia |

@@ -68,7 +68,7 @@ CP-01 y CP-02 se automatizan en una sola prueba (Flujo 1).
 
 ## 4. Resultados de las pruebas manuales
 
-Ejecutadas el 2026-11-30 con scripts exploratorios que no forman parte de la suite. Los defectos están en [hallazgos.md](hallazgos.md).
+Ejecutadas el 2026-11-30. Los defectos están en [hallazgos.md](hallazgos.md).
 
 | Caso | Resultado | Obtenido | Hallazgo |
 |---|---|---|---|
