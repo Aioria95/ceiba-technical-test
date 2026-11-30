@@ -42,7 +42,6 @@ Las pruebas de defectos conocidos se marcarían como fallo esperado (`test.fail(
 |---|---|
 | Ejecutar k6 en el pipeline, en un trabajo manual o programado | Detectar degradaciones sin depender de una ejecución local |
 | Revisar los tipos de TypeScript en el pipeline | Playwright ejecuta las pruebas sin comprobar los tipos |
-| Actualizar las versiones de las acciones de GitHub | Eliminar la advertencia de Node 20 obsoleto |
 | Reutilizar la sesión iniciada en las pruebas UI | Menos pasos repetidos cuando la suite crezca |
 | Configurar URL y credenciales por variables de entorno | Ejecutar la misma suite en distintos ambientes |
 | Ejecutar también en Firefox y WebKit | Detectar problemas de compatibilidad |
