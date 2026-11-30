@@ -38,9 +38,13 @@ Solución de aseguramiento de calidad que reúne en un solo repositorio:
 ## Instalación
 
 ```bash
-npm ci
-npx playwright install
+git clone https://github.com/Aioria95/ceiba-technical-test.git
+cd ceiba-technical-test
+npm ci                          # instala las versiones exactas de package-lock.json
+npx playwright install chromium # navegador que usan las pruebas UI
 ```
+
+En Linux puede ser necesario añadir `--with-deps` al último comando para instalar librerías del sistema.
 
 ## Configuración
 
@@ -94,10 +98,22 @@ El workflow `.github/workflows/playwright.yml` se activa con `push` y `pull_requ
 
 ## Generación de reportes
 
-Cada prueba se muestra en la consola con su navegador y resultado. Además, Playwright genera un reporte HTML en `reports/html/`:
+### UI y API (Playwright)
+
+Cada prueba se muestra en la consola con su proyecto y resultado. Además, se genera un reporte HTML en `reports/html/`:
 
 ```bash
 npx playwright show-report reports/html
+```
+
+El reporte de cada ejecución del pipeline se descarga desde GitHub: **Actions** → elegir la ejecución → **Artifacts** → `playwright-report`. Requiere sesión iniciada; se descomprime y se abre `index.html`. Se conserva 30 días.
+
+### Rendimiento (k6)
+
+Los resultados de la ejecución analizada están en [documentation/performance-results/](documentation/performance-results/). Para generar un reporte nuevo (la carpeta `reports/` debe existir):
+
+```bash
+k6 run --out web-dashboard=export=reports/k6-reporte.html --summary-export=reports/k6-resumen.json performance/booking-list.js
 ```
 
 ## Resultados
@@ -108,6 +124,10 @@ npx playwright show-report reports/html
 | API | 4 de 4 pruebas correctas |
 | Rendimiento | P95 de 218 ms, 0 % de errores, 7,34 peticiones/s: soporta la carga definida ([detalle](documentation/rendimiento.md)) |
 | Hallazgos | 8 defectos: 3 de severidad alta, 4 media y 1 baja ([reporte](documentation/hallazgos.md)) |
+
+Evidencia de una ejecución local de UI y API (la del pipeline está en [evidencias/pipeline](documentation/evidencias/pipeline/)):
+
+![Reporte de Playwright con 6 pruebas aprobadas](documentation/evidencias/ejecucion/reporte-ui-api.png)
 
 ## Decisiones técnicas relevantes
 
@@ -130,3 +150,4 @@ npx playwright show-report reports/html
 | 2 minutos de carga además del ramp-up | El enunciado no lo aclara; así se miden 2 minutos completos con los 10 usuarios |
 | `sleep(1)` solo en k6 | Simula la pausa del usuario; no se usa para esperar elementos |
 | Reportes en `reports/` | Un solo lugar para los resultados generados, fuera de Git |
+| Reporte de Playwright como artefacto (30 días), no en el repositorio | Mantiene limpio el repositorio; el reporte se consulta poco después de cada ejecución y queda una captura como evidencia |
