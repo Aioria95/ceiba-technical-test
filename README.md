@@ -145,6 +145,7 @@ Evidencia de una ejecución local de UI y API (la del pipeline está en [evidenc
 | Locators por `data-test` | Son atributos pensados para pruebas: no cambian con el diseño ni con los textos |
 | Dinero en centavos (enteros) | Evita errores de redondeo con decimales al sumar |
 | Zod para validar esquemas | El esquema se escribe en el mismo lenguaje que las pruebas, es corto y legible; se comparó con Ajv |
+| Nombres de reserva con Faker y prefijo `cei-` | Datos legibles en las evidencias y fáciles de reconocer en un servicio compartido; las pruebas identifican cada reserva por su `bookingid` |
 | Limpieza en una fixture | Se ejecuta aunque la prueba falle y no deja datos en el servicio compartido |
 | Límite de 3 s por respuesta de API | El enunciado no fija uno; es amplio por ser un servicio público y el rendimiento se mide con k6 |
 | 2 minutos de carga además del ramp-up | El enunciado no lo aclara; así se miden 2 minutos completos con los 10 usuarios |

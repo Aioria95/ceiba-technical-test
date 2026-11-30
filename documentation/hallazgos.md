@@ -109,7 +109,7 @@ En las peticiones a la API se usan las cabeceras `Content-Type: application/json
 **Descripción:** la documentación indica que `checkin` y `checkout` devuelven las reservas con fecha **mayor o igual** a la enviada. La respuesta no sigue esa regla.
 
 **Pasos para reproducir:**
-1. Crear una reserva con un apellido único, entrada `2026-12-10` y salida `2026-12-15`.
+1. Crear una reserva con un apellido propio (por ejemplo, con el prefijo `cei-`), entrada `2026-12-10` y salida `2026-12-15`.
 2. Consultar `GET /booking?lastname={apellido}&checkin=2026-12-10`.
 3. Consultar `GET /booking?lastname={apellido}&checkout=2026-12-14`.
 4. Consultar `GET /booking?lastname={apellido}&checkout=2026-12-16`.

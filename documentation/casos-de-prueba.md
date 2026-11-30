@@ -43,7 +43,7 @@ Los riesgos (R-xx) y la regla de priorización están en [estrategia.md](estrate
 | Credenciales | `standard_user` / `secret_sauce` | Contraseña incorrecta | CP-01 a CP-06, CP-14, CP-15 |
 | Comprador | Nombre, apellido y código postal ficticios | Vacíos, solo espacios, caracteres especiales, texto muy largo | CP-01, CP-04, CP-05, CP-14, CP-15 |
 | Productos | Seleccionados en ejecución según su precio | — | CP-01 a CP-03 |
-| Reserva | Nombre único por prueba, precio entero positivo, fechas coherentes | Campos ausentes, precio negativo, tipos incorrectos, fechas invertidas | CP-07, CP-11, CP-12, CP-16, CP-17 |
+| Reserva | Nombre y apellido al azar con prefijo `cei-`, precio entero positivo, fechas coherentes | Campos ausentes, precio negativo, tipos incorrectos, fechas invertidas | CP-07, CP-11, CP-12, CP-16, CP-17 |
 | Token | Generado antes de actualizar o eliminar | Sin token | CP-07, CP-09, CP-10 |
 
 Cada prueba crea sus propias reservas y las elimina al terminar. No se usan datos personales reales.

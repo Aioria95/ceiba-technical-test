@@ -1,11 +1,11 @@
-import { randomUUID } from 'node:crypto';
+import { faker } from '@faker-js/faker';
 import { type Booking } from '../schemas/booking.schema';
 
-// Devuelve una reserva nueva con un apellido único, para no confundirla con datos de terceros
+// Devuelve una reserva nueva con nombre y apellido al azar; el prefijo cei- identifica nuestros datos
 export function buildBooking(): Booking {
   return {
-    firstname: 'Ana',
-    lastname: `Prueba-${randomUUID()}`,
+    firstname: `cei-${faker.person.firstName()}`,
+    lastname: `cei-${faker.person.lastName()}`,
     totalprice: 150,
     depositpaid: true,
     bookingdates: {
