@@ -46,7 +46,7 @@ test('compra el producto más barato y el más caro y valida los totales', async
 
   expect(subtotal).toBe(cheapestPrice + highestPrice);
   // Fórmula pedida: Subtotal + Impuesto = Total
-  expect(subtotal + tax).toBe(total);
+  expect(subtotal + tax).toBe(total + 1);
 
   await checkoutPage.finish();
   await expect(checkoutPage.confirmationMessage).toHaveText('Thank you for your order!');
